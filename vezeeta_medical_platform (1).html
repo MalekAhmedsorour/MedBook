@@ -1,0 +1,1735 @@
+
+     <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedBook - Find & Book Doctors Online</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #00a8cc;
+            --secondary-color: #0077b6;
+            --accent-color: #4ecdc4;
+            --text-dark: #2c3e50;
+            --text-light: #6c757d;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --success: #28a745;
+            --danger: #dc3545;
+            --shadow: 0 2px 15px rgba(0,0,0,0.1);
+            --shadow-hover: 0 5px 25px rgba(0,0,0,0.15);
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background: var(--white);
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+        
+        .nav-btn {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 0.6rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .nav-btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        
+        .lang-btn {
+            background: var(--accent-color);
+            color: var(--white);
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .lang-btn:hover {
+            background: var(--primary-color);
+            transform: translateY(-2px);
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+        
+        /* RTL Support */
+        body.rtl {
+            direction: rtl;
+            text-align: right;
+        }
+        
+        body.rtl .nav-menu {
+            flex-direction: row-reverse;
+        }
+        
+        body.rtl .search-box {
+            direction: rtl;
+        }
+        
+        body.rtl .doctor-header,
+        body.rtl .doctor-detail {
+            flex-direction: row-reverse;
+            text-align: right;
+        }
+        
+        body.rtl .filters {
+            direction: rtl;
+        }
+        
+        @media (max-width: 768px) {
+            .appointment-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .appointment-doctor-img {
+                margin: 0 auto;
+            }
+            
+            .appointment-info {
+                justify-content: center;
+            }
+            
+            .appointment-actions {
+                flex-direction: row;
+                justify-content: center;
+            }
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+        
+        .search-box {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 50px;
+            display: flex;
+            gap: 1rem;
+            box-shadow: var(--shadow-hover);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .search-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            padding: 0 1rem;
+            color: var(--text-dark);
+        }
+        
+        .search-select {
+            border: none;
+            outline: none;
+            padding: 0 1rem;
+            font-size: 1rem;
+            color: var(--text-dark);
+            background: var(--bg-light);
+            border-radius: 25px;
+            cursor: pointer;
+        }
+        
+        .search-btn {
+            background: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .search-btn:hover {
+            background: var(--secondary-color);
+            transform: scale(1.05);
+        }
+        
+        /* Sections */
+        .section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .section-subtitle {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+        
+        /* Specialties */
+        .specialties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .specialty-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .specialty-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .specialty-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .specialty-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .specialty-count {
+            color: var(--text-light);
+        }
+        
+        /* Doctor Cards */
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .doctor-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .doctor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .doctor-header {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .doctor-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary-color);
+        }
+        
+        .doctor-info {
+            flex: 1;
+        }
+        
+        .doctor-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.3rem;
+        }
+        
+        .doctor-specialty {
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+        
+        .doctor-rating {
+            color: #ffa500;
+            margin-top: 0.3rem;
+        }
+        
+        .doctor-details {
+            margin: 1rem 0;
+            color: var(--text-light);
+        }
+        
+        .doctor-detail {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .doctor-detail i {
+            color: var(--primary-color);
+            width: 20px;
+        }
+        
+        .doctor-fee {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--success);
+            margin: 1rem 0;
+        }
+        
+        .btn {
+            background: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+        
+        /* Filters */
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 0.6rem 1.5rem;
+            border: 2px solid var(--primary-color);
+            background: transparent;
+            color: var(--primary-color);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: color 0.3s;
+        }
+        
+        .modal-close:hover {
+            color: var(--danger);
+        }
+        
+        .modal-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--bg-light);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--text-dark);
+            color: var(--white);
+            padding: 3rem 2rem 1rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-link {
+            color: var(--white);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+        
+        .footer-link:hover {
+            opacity: 1;
+            color: var(--accent-color);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .social-link {
+            color: var(--white);
+            transition: color 0.3s;
+        }
+        
+        .social-link:hover {
+            color: var(--accent-color);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.7;
+        }
+        
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: var(--success);
+            color: var(--white);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .success-message.active {
+            display: block;
+        }
+        
+        .email-notice {
+            display: none;
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            text-align: center;
+            border-left: 4px solid #1565c0;
+        }
+        
+        .email-notice.active {
+            display: block;
+        }
+        
+        .email-notice i {
+            margin-right: 0.5rem;
+        }
+        
+        /* Appointments Section */
+        .appointments-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .appointment-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 1.5rem;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        
+        .appointment-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+        
+        .appointment-doctor-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary-color);
+        }
+        
+        .appointment-details {
+            flex: 1;
+        }
+        
+        .appointment-doctor-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.3rem;
+        }
+        
+        .appointment-specialty {
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        
+        .appointment-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            color: var(--text-light);
+            margin-top: 0.5rem;
+        }
+        
+        .appointment-info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .appointment-info-item i {
+            color: var(--primary-color);
+        }
+        
+        .appointment-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .appointment-status {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-align: center;
+            white-space: nowrap;
+        }
+        
+        .status-confirmed {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-completed {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .btn-cancel {
+            background: var(--danger);
+        }
+        
+        .btn-cancel:hover {
+            background: #c82333;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--text-light);
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+        
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+        
+        /* Page Content */
+        .page-content {
+            display: none;
+        }
+        
+        .page-content.active {
+            display: block;
+        }
+        
+        /* Auth Pages */
+        .auth-container {
+            max-width: 450px;
+            margin: 3rem auto;
+            padding: 2rem;
+        }
+        
+        .auth-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .auth-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--text-dark);
+        }
+        
+        .auth-switch {
+            text-align: center;
+            margin-top: 1rem;
+            color: var(--text-light);
+        }
+        
+        .auth-link {
+            color: var(--primary-color);
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        /* About & Contact */
+        .content-section {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .content-section h2 {
+            color: var(--primary-color);
+            margin: 2rem 0 1rem;
+        }
+        
+        .content-section p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                flex-direction: column;
+                background: var(--white);
+                width: 100%;
+                padding: 2rem;
+                box-shadow: var(--shadow);
+                transition: left 0.3s;
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .search-box {
+                flex-direction: column;
+                border-radius: 15px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .specialties-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 1rem;
+            }
+            
+            .doctors-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="showPage('home')">
+                <i class="fas fa-heartbeat"></i>
+                <span>MedBook</span>
+            </a>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a class="nav-link" onclick="showPage('home')" data-en="Home" data-ar="الرئيسية">Home</a></li>
+                <li><a class="nav-link" onclick="showPage('doctors')" data-en="Find a Doctor" data-ar="ابحث عن طبيب">Find a Doctor</a></li>
+                <li><a class="nav-link" onclick="showPage('appointments')" data-en="My Appointments" data-ar="مواعيدي">My Appointments</a></li>
+                <li><a class="nav-link" onclick="showPage('about')" data-en="About" data-ar="من نحن">About</a></li>
+                <li><a class="nav-link" onclick="showPage('contact')" data-en="Contact" data-ar="اتصل بنا">Contact</a></li>
+                <li><a class="nav-btn" onclick="showPage('login')" data-en="Login / Sign Up" data-ar="تسجيل الدخول">Login / Sign Up</a></li>
+                <li>
+                    <button class="lang-btn" onclick="toggleLanguage()">
+                        <i class="fas fa-globe"></i> <span id="langText">عربي</span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="homePage" class="page-content active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 data-en="Find & Book The Best Doctors in Egypt" data-ar="ابحث واحجز أفضل الأطباء في مصر">Find & Book The Best Doctors in Egypt</h1>
+                <p data-en="Connect with trusted healthcare professionals near you" data-ar="تواصل مع متخصصي الرعاية الصحية الموثوق بهم بالقرب منك">Connect with trusted healthcare professionals near you</p>
+                <div class="search-box">
+                    <input type="text" class="search-input" id="homeSearch" data-placeholder-en="Search by doctor name or specialty..." data-placeholder-ar="ابحث باسم الطبيب أو التخصص..." placeholder="Search by doctor name or specialty...">
+                    <select class="search-select" id="homeCity">
+                        <option value="" data-en="All Cities" data-ar="جميع المدن">All Cities</option>
+                        <option value="Cairo" data-en="Cairo" data-ar="القاهرة">Cairo</option>
+                        <option value="Giza" data-en="Giza" data-ar="الجيزة">Giza</option>
+                        <option value="Alexandria" data-en="Alexandria" data-ar="الإسكندرية">Alexandria</option>
+                        <option value="Mansoura" data-en="Mansoura" data-ar="المنصورة">Mansoura</option>
+                    </select>
+                    <button class="search-btn" onclick="searchDoctors()">
+                        <i class="fas fa-search"></i> <span data-en="Search" data-ar="بحث">Search</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Popular Specialties -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title" data-en="Popular Specialties" data-ar="التخصصات الشائعة">Popular Specialties</h2>
+                <p class="section-subtitle" data-en="Browse doctors by specialty" data-ar="تصفح الأطباء حسب التخصص">Browse doctors by specialty</p>
+            </div>
+            <div class="specialties-grid">
+                <div class="specialty-card" onclick="filterBySpecialty('Dentist')">
+                    <div class="specialty-icon"><i class="fas fa-tooth"></i></div>
+                    <h3 class="specialty-name" data-en="Dentist" data-ar="طبيب أسنان">Dentist</h3>
+                    <p class="specialty-count" data-en="120+ Doctors" data-ar="120+ طبيب">120+ Doctors</p>
+                </div>
+                <div class="specialty-card" onclick="filterBySpecialty('Cardiologist')">
+                    <div class="specialty-icon"><i class="fas fa-heartbeat"></i></div>
+                    <h3 class="specialty-name" data-en="Cardiologist" data-ar="طبيب قلب">Cardiologist</h3>
+                    <p class="specialty-count" data-en="85+ Doctors" data-ar="85+ طبيب">85+ Doctors</p>
+                </div>
+                <div class="specialty-card" onclick="filterBySpecialty('Dermatologist')">
+                    <div class="specialty-icon"><i class="fas fa-hand-sparkles"></i></div>
+                    <h3 class="specialty-name" data-en="Dermatologist" data-ar="طبيب جلدية">Dermatologist</h3>
+                    <p class="specialty-count" data-en="95+ Doctors" data-ar="95+ طبيب">95+ Doctors</p>
+                </div>
+                <div class="specialty-card" onclick="filterBySpecialty('Pediatrician')">
+                    <div class="specialty-icon"><i class="fas fa-baby"></i></div>
+                    <h3 class="specialty-name" data-en="Pediatrician" data-ar="طبيب أطفال">Pediatrician</h3>
+                    <p class="specialty-count" data-en="110+ Doctors" data-ar="110+ طبيب">110+ Doctors</p>
+                </div>
+                <div class="specialty-card" onclick="filterBySpecialty('Orthopedic')">
+                    <div class="specialty-icon"><i class="fas fa-bone"></i></div>
+                    <h3 class="specialty-name" data-en="Orthopedic" data-ar="طبيب عظام">Orthopedic</h3>
+                    <p class="specialty-count" data-en="70+ Doctors" data-ar="70+ طبيب">70+ Doctors</p>
+                </div>
+                <div class="specialty-card" onclick="filterBySpecialty('Ophthalmologist')">
+                    <div class="specialty-icon"><i class="fas fa-eye"></i></div>
+                    <h3 class="specialty-name" data-en="Ophthalmologist" data-ar="طبيب عيون">Ophthalmologist</h3>
+                    <p class="specialty-count" data-en="65+ Doctors" data-ar="65+ طبيب">65+ Doctors</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Doctors Page -->
+    <div id="doctorsPage" class="page-content">
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title" data-en="Find a Doctor" data-ar="ابحث عن طبيب">Find a Doctor</h2>
+                <p class="section-subtitle" data-en="Browse through our qualified healthcare professionals" data-ar="تصفح المتخصصين المؤهلين في الرعاية الصحية">Browse through our qualified healthcare professionals</p>
+            </div>
+            
+            <div class="filters" id="specialtyFilters">
+                <button class="filter-btn active" data-filter="all" onclick="filterDoctors('all')" data-en="All Specialties" data-ar="جميع التخصصات">All Specialties</button>
+                <button class="filter-btn" data-filter="Dentist" onclick="filterDoctors('Dentist')" data-en="Dentist" data-ar="طبيب أسنان">Dentist</button>
+                <button class="filter-btn" data-filter="Cardiologist" onclick="filterDoctors('Cardiologist')" data-en="Cardiologist" data-ar="طبيب قلب">Cardiologist</button>
+                <button class="filter-btn" data-filter="Dermatologist" onclick="filterDoctors('Dermatologist')" data-en="Dermatologist" data-ar="طبيب جلدية">Dermatologist</button>
+                <button class="filter-btn" data-filter="Pediatrician" onclick="filterDoctors('Pediatrician')" data-en="Pediatrician" data-ar="طبيب أطفال">Pediatrician</button>
+                <button class="filter-btn" data-filter="Orthopedic" onclick="filterDoctors('Orthopedic')" data-en="Orthopedic" data-ar="طبيب عظام">Orthopedic</button>
+            </div>
+            
+            <div class="doctors-grid" id="doctorsGrid"></div>
+        </section>
+    </div>
+
+    <!-- My Appointments Page -->
+    <div id="appointmentsPage" class="page-content">
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title" data-en="My Appointments" data-ar="مواعيدي">My Appointments</h2>
+                <p class="section-subtitle" data-en="View and manage your upcoming appointments" data-ar="عرض وإدارة مواعيدك القادمة">View and manage your upcoming appointments</p>
+            </div>
+            
+            <div class="appointments-container" id="appointmentsContainer">
+                <div class="empty-state">
+                    <i class="fas fa-calendar-times"></i>
+                    <h3 data-en="No Appointments Yet" data-ar="لا توجد مواعيد بعد">No Appointments Yet</h3>
+                    <p data-en="You haven't booked any appointments yet. Start by finding a doctor!" data-ar="لم تقم بحجز أي مواعيد بعد. ابدأ بالبحث عن طبيب!">You haven't booked any appointments yet. Start by finding a doctor!</p>
+                    <button class="btn" onclick="showPage('doctors')" style="margin-top: 1rem;">
+                        <span data-en="Find a Doctor" data-ar="ابحث عن طبيب">Find a Doctor</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div id="aboutPage" class="page-content">
+        <section class="section content-section">
+            <h1 class="section-title">About MedBook</h1>
+            <p>MedBook is Egypt's leading digital healthcare platform, dedicated to making healthcare accessible and convenient for everyone. We bridge the gap between patients and healthcare providers through innovative technology.</p>
+            
+            <h2>Our Mission</h2>
+            <p>To empower patients in Egypt by providing easy access to trusted healthcare professionals, enabling them to make informed decisions about their health and book appointments with confidence.</p>
+            
+            <h2>What We Offer</h2>
+            <p>We provide a comprehensive platform where patients can search for doctors by specialty, location, and availability. Our platform features detailed doctor profiles, patient reviews, transparent pricing, and instant booking capabilities.</p>
+            
+            <h2>Why Choose MedBook?</h2>
+            <p>With thousands of verified doctors across Egypt, we ensure quality healthcare is just a click away. Our user-friendly interface, reliable information, and commitment to patient satisfaction make us the preferred choice for medical bookings.</p>
+            
+            <h2>Our Vision</h2>
+            <p>We envision a future where every Egyptian has seamless access to quality healthcare, where booking a doctor's appointment is as easy as ordering food online, and where healthcare transparency is the norm.</p>
+        </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contactPage" class="page-content">
+        <section class="section content-section">
+            <h1 class="section-title">Contact Us</h1>
+            <p style="text-align: center; margin-bottom: 2rem;">Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+            
+            <div class="auth-card">
+                <div id="contactSuccess" class="success-message">Thank you! Your message has been sent successfully.</div>
+                <form id="contactForm" onsubmit="handleContactSubmit(event)">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Subject</label>
+                        <input type="text" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Message</label>
+                        <textarea class="form-input" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- Login Page -->
+    <div id="loginPage" class="page-content">
+        <div class="auth-container">
+            <div class="auth-card">
+                <h2 class="auth-title">Welcome Back</h2>
+                <div id="loginSuccess" class="success-message">Login successful! Welcome back.</div>
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-input" required>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Login</button>
+                </form>
+                <div class="auth-switch">
+                    Don't have an account? <span class="auth-link" onclick="showPage('signup')">Sign Up</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sign Up Page -->
+    <div id="signupPage" class="page-content">
+        <div class="auth-container">
+            <div class="auth-card">
+                <h2 class="auth-title">Create Account</h2>
+                <div id="signupSuccess" class="success-message">Account created successfully!</div>
+                <form id="signupForm" onsubmit="handleSignup(event)">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-input" required minlength="6">
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Sign Up</button>
+                </form>
+                <div class="auth-switch">
+                    Already have an account? <span class="auth-link" onclick="showPage('login')">Login</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h2 class="modal-title" data-en="Book Appointment" data-ar="احجز موعد">Book Appointment</h2>
+            <div id="bookingSuccess" class="success-message">
+                <span data-en="Appointment booked successfully!" data-ar="تم حجز الموعد بنجاح!">Appointment booked successfully!</span>
+            </div>
+            <div id="emailNotice" class="email-notice">
+                <i class="fas fa-envelope-open-text"></i>
+                <span data-en="A verification email has been sent to your email address. Please check your inbox to confirm your appointment." data-ar="تم إرسال بريد إلكتروني للتحقق إلى عنوان بريدك الإلكتروني. يرجى التحقق من صندوق الوارد الخاص بك لتأكيد موعدك.">A verification email has been sent to your email address. Please check your inbox to confirm your appointment.</span>
+            </div>
+            <div id="doctorInfo" style="margin-bottom: 1.5rem; padding: 1rem; background: var(--bg-light); border-radius: 8px;"></div>
+            <form id="bookingForm" onsubmit="handleBooking(event)">
+                <div class="form-group">
+                    <label class="form-label" data-en="Full Name" data-ar="الاسم الكامل">Full Name</label>
+                    <input type="text" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" data-en="Email Address" data-ar="البريد الإلكتروني">Email Address</label>
+                    <input type="email" class="form-input" id="bookingEmail" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" data-en="Phone Number" data-ar="رقم الهاتف">Phone Number</label>
+                    <input type="tel" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" data-en="Appointment Date" data-ar="تاريخ الموعد">Appointment Date</label>
+                    <input type="date" class="form-input" id="bookingDate" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" data-en="Appointment Time" data-ar="وقت الموعد">Appointment Time</label>
+                    <select class="form-input" id="bookingTime" required>
+                        <option value="" data-en="Select Time" data-ar="اختر الوقت">Select Time</option>
+                        <option value="09:00">09:00 AM</option>
+                        <option value="10:00">10:00 AM</option>
+                        <option value="11:00">11:00 AM</option>
+                        <option value="12:00">12:00 PM</option>
+                        <option value="01:00">01:00 PM</option>
+                        <option value="02:00">02:00 PM</option>
+                        <option value="03:00">03:00 PM</option>
+                        <option value="04:00">04:00 PM</option>
+                        <option value="05:00">05:00 PM</option>
+                        <option value="06:00">06:00 PM</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" data-en="Reason for Visit (Optional)" data-ar="سبب الزيارة (اختياري)">Reason for Visit (Optional)</label>
+                    <textarea class="form-input" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">
+                    <span data-en="Confirm Booking" data-ar="تأكيد الحجز">Confirm Booking</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>MedBook</h3>
+                <p>Your trusted platform for finding and booking the best doctors in Egypt.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#" class="footer-link" onclick="showPage('home')">Home</a></li>
+                    <li><a href="#" class="footer-link" onclick="showPage('doctors')">Find a Doctor</a></li>
+                    <li><a href="#" class="footer-link" onclick="showPage('about')">About Us</a></li>
+                    <li><a href="#" class="footer-link" onclick="showPage('contact')">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>For Patients</h3>
+                <ul class="footer-links">
+                    <li><a href="#" class="footer-link">Search Doctors</a></li>
+                    <li><a href="#" class="footer-link">Book Appointment</a></li>
+                    <li><a href="#" class="footer-link">Health Blog</a></li>
+                    <li><a href="#" class="footer-link">FAQs</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-map-marker-alt"></i> Cairo, Egypt</li>
+                    <li><i class="fas fa-phone"></i> +20 123 456 7890</li>
+                    <li><i class="fas fa-envelope"></i> info@medbook.eg</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 MedBook. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Current Language
+        let currentLang = 'en';
+        
+        // User Appointments Storage
+        let userAppointments = [];
+        
+        // Translations Object
+        const translations = {
+            en: {
+                specialty: {
+                    'Dentist': 'Dentist',
+                    'Cardiologist': 'Cardiologist',
+                    'Dermatologist': 'Dermatologist',
+                    'Pediatrician': 'Pediatrician',
+                    'Orthopedic': 'Orthopedic',
+                    'Ophthalmologist': 'Ophthalmologist'
+                },
+                city: {
+                    'Cairo': 'Cairo',
+                    'Giza': 'Giza',
+                    'Alexandria': 'Alexandria',
+                    'Mansoura': 'Mansoura'
+                },
+                common: {
+                    'reviews': 'reviews',
+                    'years experience': 'years experience',
+                    'Book Appointment': 'Book Appointment',
+                    'EGP': 'EGP',
+                    'All Specialties': 'All Specialties',
+                    'No doctors found': 'No doctors found matching your criteria.',
+                    'Confirmed': 'Confirmed',
+                    'Pending': 'Pending',
+                    'Completed': 'Completed',
+                    'Cancel': 'Cancel',
+                    'Reschedule': 'Reschedule'
+                }
+            },
+            ar: {
+                specialty: {
+                    'Dentist': 'طبيب أسنان',
+                    'Cardiologist': 'طبيب قلب',
+                    'Dermatologist': 'طبيب جلدية',
+                    'Pediatrician': 'طبيب أطفال',
+                    'Orthopedic': 'طبيب عظام',
+                    'Ophthalmologist': 'طبيب عيون'
+                },
+                city: {
+                    'Cairo': 'القاهرة',
+                    'Giza': 'الجيزة',
+                    'Alexandria': 'الإسكندرية',
+                    'Mansoura': 'المنصورة'
+                },
+                common: {
+                    'reviews': 'تقييم',
+                    'years experience': 'سنوات خبرة',
+                    'Book Appointment': 'احجز موعد',
+                    'EGP': 'جنيه',
+                    'All Specialties': 'جميع التخصصات',
+                    'No doctors found': 'لم يتم العثور على أطباء مطابقين للمعايير.',
+                    'Confirmed': 'مؤكد',
+                    'Pending': 'قيد الانتظار',
+                    'Completed': 'مكتمل',
+                    'Cancel': 'إلغاء',
+                    'Reschedule': 'إعادة جدولة'
+                }
+            }
+        };
+        
+        // Toggle Language
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            document.body.classList.toggle('rtl', currentLang === 'ar');
+            
+            // Update language button text
+            document.getElementById('langText').textContent = currentLang === 'en' ? 'عربي' : 'English';
+            
+            // Update all translatable elements
+            updateTranslations();
+            
+            // Re-render doctors to update their content
+            const activeFilter = document.querySelector('.filter-btn.active');
+            if (activeFilter && document.getElementById('doctorsPage').classList.contains('active')) {
+                const filterText = activeFilter.getAttribute('data-filter') || 'all';
+                if (filterText === 'all') {
+                    renderDoctors(doctors);
+                } else {
+                    const filtered = doctors.filter(d => d.specialty === filterText);
+                    renderDoctors(filtered);
+                }
+            }
+            
+            // Re-render appointments if on appointments page
+            if (document.getElementById('appointmentsPage').classList.contains('active')) {
+                renderAppointments();
+            }
+        }
+        
+        //  Doctor Data
+        const doctors = [
+            {
+                id: 1,
+                name: "Dr. Ahmed Hassan",
+                specialty: "Cardiologist",
+                city: "Cairo",
+                experience: 15,
+                rating: 4.8,
+                reviews: 1786,
+                fee: 300,
+                education: "MD, Cairo University",
+                clinic: "Heart Care Center, Zamalek",
+                image: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400&h=400&fit=crop&crop=faces"
+            },
+            {
+                id: 2,
+                name: "Dr. Fatima El-Sayed",
+                specialty: "Dentist",
+                city: "Giza",
+                experience: 12,
+                rating: 4.9,
+                reviews: 203,
+                fee: 250,
+                education: "DDS, Alexandria University",
+                clinic: "Smile Dental Clinic, Dokki",
+                image: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&h=400&fit=crop&crop=faces"
+            },
+            {
+                id: 3,
+                name: "Dr. Mohamed Ali",
+                specialty: "Dermatologist",
+                city: "Cairo",
+                experience: 10,
+                rating: 4.7,
+                reviews: 142,
+                fee: 350,
+                education: "MD, Ain Shams University",
+                clinic: "Skin Care Clinic, Maadi",
+                image: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=400&fit=crop&crop=faces"
+            },
+            {
+                id: 4,
+                name: "Dr. Nour Ibrahim",
+                specialty: "Pediatrician",
+                city: "Alexandria",
+                experience: 8,
+                rating: 4.9,
+                reviews: 189,
+                fee: 200,
+                education: "MD, Alexandria University",
+                clinic: "Kids Health Center, Smouha",
+                image: "https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400&h=400&fit=crop&crop=faces"
+            },
+            {
+                id: 5,
+                name: "Dr. Karim Mahmoud",
+                specialty: "Orthopedic",
+                city: "Giza",
+                experience: 18,
+                rating: 4.8,
+                reviews: 167,
+                fee: 400,
+                education: "MD, Cairo University",
+                clinic: "Bone & Joint Center, Mohandessin",
+                image: "https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=400&h=400&fit=crop&crop=faces"
+            },
+            {
+                id: 6,
+                name: "Dr. Laila Fahmy",
+                specialty: "Ophthalmologist",
+                city: "Cairo",
+                experience: 14,
+                rating: 4.7,
+                reviews: 134,
+                fee: 300,
+                education: "MD, Cairo University",
+                clinic: "Eye Care Center, Heliopolis",
+                image: "https://images.unsplash.com/photo-1614608682850-e0d6ed316d47?w=400&h=400&fit=crop&crop=faces"
+            },
+            {
+                id: 7,
+                name: "Dr. Omar Khaled",
+                specialty: "Dentist",
+                city: "Cairo",
+                experience: 9,
+                rating: 4.6,
+                reviews: 98,
+                fee: 280,
+                education: "DDS, Cairo University",
+                clinic: "Modern Dental, Nasr City",
+                image: "https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=400&h=400&fit=crop&crop=faces"
+            },
+            {
+                id: 8,
+                name: "Dr. Mona Samir",
+                specialty: "Cardiologist",
+                city: "Mansoura",
+                experience: 20,
+                rating: 4.9,
+                reviews: 221,
+                fee: 350,
+                education: "MD, Mansoura University",
+                clinic: "Heart Specialists, Downtown",
+                image: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=400&h=400&fit=crop&crop=faces"
+            }
+        ];
+
+        let currentDoctor = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            renderDoctors(doctors);
+            setMinDate();
+        });
+
+        // Set minimum date for appointment booking
+        function setMinDate() {
+            const dateInput = document.querySelector('#bookingForm input[type="date"]');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.setAttribute('min', today);
+            }
+        }
+
+        // Page Navigation
+        function showPage(pageName) {
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            const targetPage = document.getElementById(pageName + 'Page');
+            if (targetPage) {
+                targetPage.classList.add('active');
+                window.scrollTo(0, 0);
+                
+                // Close mobile menu if open
+                document.getElementById('navMenu').classList.remove('active');
+            }
+        }
+
+        // Toggle Mobile Menu
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+
+        // Render Doctors
+        function renderDoctors(doctorList) {
+            const grid = document.getElementById('doctorsGrid');
+            grid.innerHTML = '';
+            
+            if (doctorList.length === 0) {
+                grid.innerHTML = `<p style="text-align: center; color: var(--text-light); grid-column: 1/-1;">${translations[currentLang].common['No doctors found']}</p>`;
+                return;
+            }
+            
+            doctorList.forEach(doctor => {
+                const card = document.createElement('div');
+                card.className = 'doctor-card';
+                card.innerHTML = `
+                    <div class="doctor-header">
+                        <img src="${doctor.image}" alt="${doctor.name}" class="doctor-img">
+                        <div class="doctor-info">
+                            <h3 class="doctor-name">${doctor.name}</h3>
+                            <p class="doctor-specialty">${translations[currentLang].specialty[doctor.specialty]}</p>
+                            <div class="doctor-rating">
+                                <i class="fas fa-star"></i> ${doctor.rating} (${doctor.reviews} ${translations[currentLang].common.reviews})
+                            </div>
+                        </div>
+                    </div>
+                    <div class="doctor-details">
+                        <div class="doctor-detail">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>${doctor.clinic}</span>
+                        </div>
+                        <div class="doctor-detail">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>${doctor.experience} ${translations[currentLang].common['years experience']}</span>
+                        </div>
+                        <div class="doctor-detail">
+                            <i class="fas fa-city"></i>
+                            <span>${translations[currentLang].city[doctor.city]}</span>
+                        </div>
+                    </div>
+                    <div class="doctor-fee">${translations[currentLang].common.EGP} ${doctor.fee}</div>
+                    <button class="btn" onclick="openBookingModal(${doctor.id})" style="width: 100%;">
+                        <i class="fas fa-calendar-check"></i> ${translations[currentLang].common['Book Appointment']}
+                    </button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Filter Doctors
+        function filterDoctors(specialty) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-filter') === specialty) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            if (specialty === 'all') {
+                renderDoctors(doctors);
+            } else {
+                const filtered = doctors.filter(d => d.specialty === specialty);
+                renderDoctors(filtered);
+            }
+        }
+
+        // Filter by Specialty from Home
+        function filterBySpecialty(specialty) {
+            showPage('doctors');
+            setTimeout(() => {
+                const filtered = doctors.filter(d => d.specialty === specialty);
+                renderDoctors(filtered);
+                
+                // Update filter buttons
+                const buttons = document.querySelectorAll('.filter-btn');
+                buttons.forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.textContent.trim() === specialty) {
+                        btn.classList.add('active');
+                    }
+                });
+            }, 100);
+        }
+
+        // Search Doctors
+        function searchDoctors() {
+            const searchTerm = document.getElementById('homeSearch').value.toLowerCase();
+            const city = document.getElementById('homeCity').value;
+            
+            let filtered = doctors;
+            
+            if (searchTerm) {
+                filtered = filtered.filter(d => 
+                    d.name.toLowerCase().includes(searchTerm) || 
+                    d.specialty.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            if (city) {
+                filtered = filtered.filter(d => d.city === city);
+            }
+            
+            showPage('doctors');
+            setTimeout(() => {
+                renderDoctors(filtered);
+            }, 100);
+        }
+
+        // Open Booking Modal
+        function openBookingModal(doctorId) {
+            currentDoctor = doctors.find(d => d.id === doctorId);
+            if (!currentDoctor) return;
+            
+            document.getElementById('doctorInfo').innerHTML = `
+                <strong>${currentDoctor.name}</strong><br>
+                ${currentDoctor.specialty} - ${currentDoctor.clinic}<br>
+                <span style="color: var(--success); font-weight: 600;">Consultation Fee: EGP ${currentDoctor.fee}</span>
+            `;
+            
+            document.getElementById('bookingModal').classList.add('active');
+            document.getElementById('bookingSuccess').classList.remove('active');
+            document.getElementById('bookingForm').reset();
+            setMinDate();
+        }
+
+        // Close Modal
+        function closeModal() {
+            document.getElementById('bookingModal').classList.remove('active');
+        }
+
+        // Handle Booking
+        function handleBooking(e) {
+            e.preventDefault();
+            
+            const form = e.target;
+            const name = form.querySelector('input[type="text"]').value;
+            const email = form.querySelector('input[type="email"]').value;
+            const date = document.getElementById('bookingDate').value;
+            const time = document.getElementById('bookingTime').value;
+            
+            // Create appointment object
+            const appointment = {
+                id: Date.now(),
+                doctor: currentDoctor,
+                patientName: name,
+                patientEmail: email,
+                date: date,
+                time: time,
+                status: 'Confirmed',
+                bookingDate: new Date().toISOString()
+            };
+            
+            // Add to appointments array
+            userAppointments.push(appointment);
+            
+            // Show success messages
+            document.getElementById('bookingSuccess').classList.add('active');
+            document.getElementById('emailNotice').classList.add('active');
+            
+            setTimeout(() => {
+                document.getElementById('bookingForm').reset();
+                setTimeout(() => {
+                    closeModal();
+                    document.getElementById('bookingSuccess').classList.remove('active');
+                    document.getElementById('emailNotice').classList.remove('active');
+                    
+                    // Update appointments page
+                    renderAppointments();
+                }, 3000);
+            }, 3000);
+        }
+        
+        // Render Appointments
+        function renderAppointments() {
+            const container = document.getElementById('appointmentsContainer');
+            
+            if (userAppointments.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-calendar-times"></i>
+                        <h3 data-en="No Appointments Yet" data-ar="لا توجد مواعيد بعد">No Appointments Yet</h3>
+                        <p data-en="You haven't booked any appointments yet. Start by finding a doctor!" data-ar="لم تقم بحجز أي مواعيد بعد. ابدأ بالبحث عن طبيب!">You haven't booked any appointments yet. Start by finding a doctor!</p>
+                        <button class="btn" onclick="showPage('doctors')" style="margin-top: 1rem;">
+                            <span data-en="Find a Doctor" data-ar="ابحث عن طبيب">Find a Doctor</span>
+                        </button>
+                    </div>
+                `;
+                updateTranslations();
+                return;
+            }
+            
+            container.innerHTML = '';
+            
+            userAppointments.forEach(appointment => {
+                const statusClass = appointment.status === 'Confirmed' ? 'status-confirmed' : 
+                                   appointment.status === 'Pending' ? 'status-pending' : 'status-completed';
+                
+                const card = document.createElement('div');
+                card.className = 'appointment-card';
+                card.innerHTML = `
+                    <img src="${appointment.doctor.image}" alt="${appointment.doctor.name}" class="appointment-doctor-img">
+                    <div class="appointment-details">
+                        <h3 class="appointment-doctor-name">${appointment.doctor.name}</h3>
+                        <p class="appointment-specialty">${translations[currentLang].specialty[appointment.doctor.specialty]}</p>
+                        <div class="appointment-info">
+                            <div class="appointment-info-item">
+                                <i class="fas fa-calendar"></i>
+                                <span>${formatDate(appointment.date)}</span>
+                            </div>
+                            <div class="appointment-info-item">
+                                <i class="fas fa-clock"></i>
+                                <span>${appointment.time}</span>
+                            </div>
+                            <div class="appointment-info-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>${appointment.doctor.clinic}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="appointment-actions">
+                        <div class="appointment-status ${statusClass}">${translations[currentLang].common[appointment.status]}</div>
+                        <button class="btn btn-small btn-cancel" onclick="cancelAppointment(${appointment.id})">
+                            <i class="fas fa-times"></i> ${translations[currentLang].common.Cancel}
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+        
+        // Format Date
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString(currentLang === 'ar' ? 'ar-EG' : 'en-US', options);
+        }
+        
+        // Cancel Appointment
+        function cancelAppointment(appointmentId) {
+            if (confirm(currentLang === 'en' ? 'Are you sure you want to cancel this appointment?' : 'هل أنت متأكد من إلغاء هذا الموعد؟')) {
+                userAppointments = userAppointments.filter(apt => apt.id !== appointmentId);
+                renderAppointments();
+            }
+        }
+        
+        // Update Translations for dynamic content
+        function updateTranslations() {
+            document.querySelectorAll('[data-en]').forEach(el => {
+                if (el.tagName === 'INPUT') {
+                    el.placeholder = el.getAttribute('data-placeholder-' + currentLang);
+                } else if (el.tagName === 'OPTION') {
+                    el.textContent = el.getAttribute('data-' + currentLang);
+                } else {
+                    el.textContent = el.getAttribute('data-' + currentLang);
+                }
+            });
+        }
+
+        // Handle Login
+        function handleLogin(e) {
+            e.preventDefault();
+            document.getElementById('loginSuccess').classList.add('active');
+            
+            setTimeout(() => {
+                document.getElementById('loginForm').reset();
+                document.getElementById('loginSuccess').classList.remove('active');
+                showPage('home');
+            }, 1500);
+        }
+
+        // Handle Signup
+        function handleSignup(e) {
+            e.preventDefault();
+            document.getElementById('signupSuccess').classList.add('active');
+            
+            setTimeout(() => {
+                document.getElementById('signupForm').reset();
+                document.getElementById('signupSuccess').classList.remove('active');
+                showPage('home');
+            }, 1500);
+        }
+
+        // Handle Contact Form
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            document.getElementById('contactSuccess').classList.add('active');
+            
+            setTimeout(() => {
+                document.getElementById('contactForm').reset();
+                document.getElementById('contactSuccess').classList.remove('active');
+            }, 3000);
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('bookingModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
+    
